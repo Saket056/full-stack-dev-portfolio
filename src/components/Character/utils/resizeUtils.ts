@@ -12,7 +12,7 @@ export default function handleResize(
   const height = canvas3d.height;
   if (!width || !height) return;
   const pixelRatioLimit =
-    window.innerWidth <= 600 ? 1 : window.innerWidth <= 1024 ? 1.25 : 2;
+    window.innerWidth <= 600 ? 1.15 : window.innerWidth <= 1024 ? 1.35 : 2;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioLimit));
   renderer.setSize(width, height);
   camera.aspect = width / height;
