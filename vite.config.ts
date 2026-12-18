@@ -9,7 +9,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           "react-vendor": ["react", "react-dom"],
-          "gsap-vendor": ["gsap", "gsap-trial", "@gsap/react"],
+          "gsap-vendor": ["gsap", "@gsap/react"],
           "three-vendor": ["three", "three-stdlib"],
         },
       },
