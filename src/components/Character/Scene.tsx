@@ -36,8 +36,10 @@ const Scene = () => {
       antialias: window.innerWidth > 1024,
       powerPreference: "high-performance",
     });
+    const pixelRatioLimit =
+      window.innerWidth <= 600 ? 1 : window.innerWidth <= 1024 ? 1.25 : 2;
     renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, window.innerWidth <= 1024 ? 1.5 : 2)
+      Math.min(window.devicePixelRatio, pixelRatioLimit)
     );
     renderer.setSize(container.width, container.height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -56,6 +58,7 @@ const Scene = () => {
     let isDisposed = false;
     let isVisible = true;
     let rafId = 0;
+    let lastFrameTime = 0;
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     let cleanupHover: (() => void) | undefined;
 
@@ -167,6 +170,11 @@ const Scene = () => {
       rafId = requestAnimationFrame(animate);
       if (document.hidden || (!isVisible && window.innerWidth <= 1024)) {
         return;
+      }
+      if (window.innerWidth <= 1024) {
+        const now = performance.now();
+        if (now - lastFrameTime < 1000 / 30) return;
+        lastFrameTime = now;
       }
       if (headBone) {
         handleHeadRotation(

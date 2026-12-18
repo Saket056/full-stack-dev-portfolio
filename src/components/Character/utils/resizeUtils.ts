@@ -11,9 +11,9 @@ export default function handleResize(
   const width = canvas3d.width;
   const height = canvas3d.height;
   if (!width || !height) return;
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, window.innerWidth <= 1024 ? 1.5 : 2)
-  );
+  const pixelRatioLimit =
+    window.innerWidth <= 600 ? 1 : window.innerWidth <= 1024 ? 1.25 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioLimit));
   renderer.setSize(width, height);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
