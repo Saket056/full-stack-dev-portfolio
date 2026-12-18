@@ -31,6 +31,23 @@
   font-weight: 600;
   cursor: pointer;
 }
+.header ul li .navbar-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background-color: var(--accentColor);
+  color: var(--backgroundColor);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+.header ul li .navbar-resume:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
 .navbar-connect {
   position: absolute;
   display: none;
@@ -81,7 +98,7 @@
     padding: 35px 0px;
   }
   .header ul {
-    column-gap: 80px;
+    column-gap: 55px;
     font-size: 16px;
   }
   .navbar-connect {

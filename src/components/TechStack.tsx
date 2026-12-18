@@ -123,6 +123,8 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
+  const visibleSpheres =
+    window.innerWidth <= 1024 ? spheres.slice(0, 14) : spheres;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -186,7 +188,7 @@ const TechStack = () => {
         <directionalLight position={[0, 5, -4]} intensity={2} />
         <Physics gravity={[0, 0, 0]}>
           <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
+          {visibleSpheres.map((props, i) => (
             <SphereGeo
               key={i}
               {...props}

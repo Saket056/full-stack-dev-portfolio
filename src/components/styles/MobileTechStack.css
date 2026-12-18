@@ -1,46 +1,7 @@
 .mobile-techstack {
   margin: auto;
-  padding: 60px 0px;
+  padding: 0 0 40px;
   text-align: center;
-}
-
-.mobile-techstack h2 {
-  font-size: 40px;
-  font-weight: 400;
-  text-transform: uppercase;
-  margin: 0 0 32px;
-}
-
-.mobile-tech-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.mobile-tech-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 18px 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(194, 164, 255, 0.22);
-}
-
-.mobile-tech-card img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  border-radius: 50%;
-}
-
-.mobile-tech-card span {
-  font-size: 14px;
-  font-weight: 500;
-  color: #eae5ec;
 }
 
 .mobile-tech-tags {
@@ -63,12 +24,5 @@
   .mobile-techstack {
     padding: 40px 0px;
     width: calc(100% - 25px);
-  }
-  .mobile-techstack h2 {
-    font-size: 34px;
-  }
-  .mobile-tech-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
   }
 }

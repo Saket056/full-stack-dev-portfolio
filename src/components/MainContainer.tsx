@@ -55,13 +55,10 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
-            {isDesktopView ? (
-              <Suspense fallback={<div>Loading....</div>}>
-                <TechStack />
-              </Suspense>
-            ) : (
-              <MobileTechStack />
-            )}
+            <Suspense fallback={<div>Loading....</div>}>
+              <TechStack />
+            </Suspense>
+            {!isDesktopView && <MobileTechStack />}
             <Contact />
           </div>
         </div>

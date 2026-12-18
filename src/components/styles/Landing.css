@@ -298,8 +298,8 @@ h2.landing-info-h2 {
   .landing-circle1,
   .landing-circle2 {
     animation: none;
-    filter: blur(48px);
-    opacity: 0.32;
+    filter: blur(64px);
+    opacity: 0.16;
     background-color: #d8baff;
   }
   .character-model {

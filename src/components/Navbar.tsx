@@ -103,6 +103,17 @@ const Navbar = () => {
               <HoverLinks text="CONTACT" />
             </a>
           </li>
+          <li>
+            <a
+              className="navbar-resume"
+              href="/Saket-Pandey-Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+            >
+              MY RESUME
+            </a>
+          </li>
         </ul>
       </div>
 
