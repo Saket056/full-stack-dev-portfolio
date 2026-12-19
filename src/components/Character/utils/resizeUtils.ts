@@ -11,8 +11,13 @@ export default function handleResize(
   const width = canvas3d.width;
   const height = canvas3d.height;
   if (!width || !height) return;
-  const pixelRatioLimit =
-    window.innerWidth <= 600 ? 1.15 : window.innerWidth <= 1024 ? 1.35 : 2;
+  const deviceMemory =
+    (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  const cores = navigator.hardwareConcurrency || 8;
+  const isLowEnd = cores <= 4 || deviceMemory <= 4;
+  const isMidRange =
+    !isLowEnd && (cores <= 8 || deviceMemory <= 8);
+  const pixelRatioLimit = isLowEnd ? 1.15 : isMidRange ? 1.5 : 1.75;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioLimit));
   renderer.setSize(width, height);
   camera.aspect = width / height;

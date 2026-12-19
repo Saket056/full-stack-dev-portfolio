@@ -21,7 +21,7 @@ const imageUrls = [
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
+const sphereGeometry = new THREE.SphereGeometry(1, 24, 24);
 
 const spheres = [...Array(30)].map(() => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
@@ -124,8 +124,11 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
   const isMobileView = window.innerWidth <= 1024;
-  const visibleSpheres =
-    isMobileView ? spheres.slice(0, 8) : spheres;
+  const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  const cores = navigator.hardwareConcurrency || 8;
+  const isLowEnd = cores <= 4 || deviceMemory <= 4;
+  const isHighEnd = cores >= 8 && deviceMemory >= 8 && !isMobileView;
+  const visibleSpheres = spheres.slice(0, isLowEnd ? 8 : isHighEnd ? 30 : 16);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -171,8 +174,9 @@ const TechStack = () => {
       <h2> My Techstack</h2>
 
       <Canvas
-        dpr={isMobileView ? 1 : [1, 1.5]}
-        shadows={!isMobileView}
+        dpr={isLowEnd ? 1 : isHighEnd ? [1, 1.5] : 1.15}
+        shadows={isHighEnd}
+        frameloop={isActive ? "always" : "demand"}
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
@@ -184,8 +188,8 @@ const TechStack = () => {
           penumbra={1}
           angle={0.2}
           color="white"
-          castShadow={!isMobileView}
-          shadow-mapSize={[512, 512]}
+          castShadow={isHighEnd}
+          shadow-mapSize={isHighEnd ? [512, 512] : [256, 256]}
         />
         <directionalLight position={[0, 5, -4]} intensity={2} />
         <Physics gravity={[0, 0, 0]}>
@@ -204,7 +208,7 @@ const TechStack = () => {
           environmentIntensity={0.5}
           environmentRotation={[0, 4, 2]}
         />
-        {!isMobileView && (
+        {isHighEnd && (
           <EffectComposer enableNormalPass={false}>
             <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
           </EffectComposer>

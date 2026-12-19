@@ -30,14 +30,21 @@ const Scene = () => {
     };
     const aspect = container.width / container.height;
     const scene = sceneRef.current;
+    const isLowEnd =
+      (navigator.hardwareConcurrency || 8) <= 4 ||
+      ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
+    const isMidRange = !isLowEnd &&
+      ((navigator.hardwareConcurrency || 8) <= 8 ||
+        ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 8);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
-      antialias: window.innerWidth > 1024,
-      powerPreference: "high-performance",
+      // Keep edge smoothing on phones and tablets unless the device reports
+      // very limited CPU or memory.
+      antialias: !isLowEnd,
+      powerPreference: isLowEnd ? "low-power" : "high-performance",
     });
-    const pixelRatioLimit =
-      window.innerWidth <= 600 ? 1.15 : window.innerWidth <= 1024 ? 1.35 : 2;
+    const pixelRatioLimit = isLowEnd ? 1.15 : isMidRange ? 1.5 : 1.75;
     renderer.setPixelRatio(
       Math.min(window.devicePixelRatio, pixelRatioLimit)
     );
@@ -168,12 +175,13 @@ const Scene = () => {
     const animate = () => {
       if (isDisposed) return;
       rafId = requestAnimationFrame(animate);
-      if (document.hidden || (!isVisible && window.innerWidth <= 1024)) {
+      if (document.hidden || !isVisible) {
         return;
       }
-      if (window.innerWidth <= 1024) {
+      if (isLowEnd || window.innerWidth <= 1024) {
+        const targetFps = isLowEnd ? 24 : 30;
         const now = performance.now();
-        if (now - lastFrameTime < 1000 / 30) return;
+        if (now - lastFrameTime < 1000 / targetFps) return;
         lastFrameTime = now;
       }
       if (headBone) {
